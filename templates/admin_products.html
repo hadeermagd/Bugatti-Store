@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>Products <a class="btn" href="{{ url_for('product_new') }}">+ New product</a></h1>
+<table><tr><th>ID</th><th>Name</th><th>Type</th><th>Category</th><th>Supplier</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
+{% for p in products %}<tr><td>{{ p.product_id }}</td><td>{{ p.name }}</td><td>{{ p.product_type }}</td><td>{{ p.category }}</td><td>{{ p.supplier }}</td>
+<td>$ {{ p.price|money }}</td><td>{{ p.stock_quantity }}</td><td>{{ 'Yes' if p.is_active else 'No' }}</td>
+<td><a href="{{ url_for('product_edit', pid=p.product_id) }}">Edit</a></td></tr>{% endfor %}</table>
+{% endblock %}

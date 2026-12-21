@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>My information</h1>
+<form method="post" class="box">
+  <label>Email<input value="{{ u.email }}" disabled></label>
+  <label>Full name<input name="full_name" value="{{ u.full_name }}" required></label>
+  <label>Phone<input name="phone" value="{{ u.phone or '' }}"></label>
+  <label>Address<input name="address" value="{{ u.address or '' }}"></label>
+  <label>New password (leave empty to keep)<input type="password" name="password"></label>
+  <button>Save</button>
+</form>{% endblock %}

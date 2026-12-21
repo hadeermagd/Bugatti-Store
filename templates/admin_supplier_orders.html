@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Supplier orders</h1>
+<table><tr><th>#</th><th>Supplier</th><th>Items</th><th>Total cost</th><th>Ordered</th><th>Status</th><th></th></tr>
+{% for o in orders %}<tr><td>{{ o.so_id }}</td><td>{{ o.supplier }}</td><td>{{ o['items'] }}</td><td>$ {{ o.total|money }}</td>
+<td>{{ o.order_date }}</td><td><span class="tag {{ 'low' if o.status == 'pending' else 'ok' }}">{{ o.status }}</span></td>
+<td>{% if o.status == 'pending' %}<form method="post" action="{{ url_for('supplier_confirm', so_id=o.so_id) }}"><button>Confirm arrival</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No supplier orders yet.</td></tr>{% endfor %}</table>
+{% endblock %}

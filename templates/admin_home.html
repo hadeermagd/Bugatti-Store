@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Admin dashboard</h1>
+<div class="grid">
+  <a class="card" href="{{ url_for('admin_stock') }}"><h3>{{ s.low }}</h3><p>Products low on stock</p></a>
+  <a class="card" href="{{ url_for('supplier_orders') }}"><h3>{{ s.pending }}</h3><p>Pending supplier orders</p></a>
+  <a class="card" href="{{ url_for('reports') }}"><h3>{{ s.today }}</h3><p>Orders today</p></a>
+  <a class="card" href="{{ url_for('reports') }}"><h3>$ {{ s.revenue|money }}</h3><p>Total revenue</p></a>
+</div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>My orders</h1>
+{% for o in orders %}
+<div class="box wide">
+  <h3>Order #{{ o.order_id }} <span class="tag ok">{{ o.status }}</span></h3>
+  <p class="muted">{{ o.order_date }} · {{ o.payment_method|replace('_',' ') }}{% if o.code %} · promo {{ o.code }}{% endif %}</p>
+  <table><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Subtotal</th></tr>
+  {% for i in o['items'] %}<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>$ {{ i.unit_price|money }}</td><td>$ {{ (i.quantity*i.unit_price)|money }}</td></tr>{% endfor %}</table>
+  {% if o.discount_amount > 0 %}<p>Discount: - $ {{ o.discount_amount|money }}</p>{% endif %}
+  <p class="price">Total: $ {{ o.total_amount|money }}</p>
+</div>
+{% else %}<p>You have no orders yet.</p>{% endfor %}
+{% endblock %}

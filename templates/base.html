@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugatti Store</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<nav>
+  <a class="logo" href="{{ url_for('welcome') }}">BUGATTI</a>
+  <a href="{{ url_for('shop') }}">Shop</a>
+  {% if session.role == 'customer' %}
+    <a href="{{ url_for('cart') }}">Cart</a>
+    <a href="{{ url_for('orders') }}">My Orders</a>
+  {% elif session.role == 'admin' %}
+    <a href="{{ url_for('admin_home') }}">Dashboard</a>
+    <a href="{{ url_for('admin_products') }}">Products</a>
+    <a href="{{ url_for('admin_stock') }}">Stock</a>
+    <a href="{{ url_for('supplier_orders') }}">Supplier Orders</a>
+    <a href="{{ url_for('promos') }}">Promo Codes</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+  {% endif %}
+  <span class="sp"></span>
+  {% if session.uid %}
+    <a href="{{ url_for('profile') }}">{{ session.name }}</a>
+    <a href="{{ url_for('logout') }}">Log out</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Log in</a>
+    <a href="{{ url_for('register') }}">Sign up</a>
+  {% endif %}
+</nav>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<div id="toasts">{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="toast {{ cat }}">{{ m }}</div>{% endfor %}</div>
+<script>
+  function hideLater(t) {
+    setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 400); },
+               t.classList.contains('err') ? 4500 : 2200);
+  }
+  function showToast(msg, cat) {
+    var t = document.createElement('div');
+    t.className = 'toast ' + (cat || 'ok');
+    t.textContent = msg;
+    document.getElementById('toasts').appendChild(t);
+    hideLater(t);
+  }
+  document.querySelectorAll('#toasts .toast').forEach(hideLater);
+</script>
+</body></html>

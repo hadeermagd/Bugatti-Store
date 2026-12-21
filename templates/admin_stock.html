@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Stock</h1>
+<p class="muted">Products at or below their reorder level are shown first. Reordering creates a pending supplier order.</p>
+<table><tr><th>Product</th><th>Supplier</th><th>Stock</th><th>Reorder level</th><th>Status</th><th>Reorder</th></tr>
+{% for p in products %}<tr>
+<td>{{ p.name }}</td><td>{{ p.supplier }}</td><td>{{ p.stock_quantity }}</td><td>{{ p.reorder_level }}</td>
+<td>{% if p.stock_quantity <= p.reorder_level %}<span class="tag low">LOW</span>{% else %}<span class="tag ok">OK</span>{% endif %}</td>
+<td><form method="post" action="{{ url_for('reorder') }}" class="inline">
+<input type="hidden" name="product_id" value="{{ p.product_id }}">
+<input type="number" name="quantity" min="1" placeholder="Qty" required>
+<input type="number" name="unit_cost" min="0.01" step="0.01" placeholder="Unit cost" required>
+<button>Reorder</button></form></td></tr>{% endfor %}</table>
+{% endblock %}

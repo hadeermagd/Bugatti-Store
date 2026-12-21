@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block content %}
+<h1>Create an account</h1>
+<form method="post" class="box" autocomplete="off">
+  <label>Full name<input name="full_name" required maxlength="100"></label>
+  <label>Email<input type="email" name="email" required autocomplete="off"></label>
+  <label>Password (min 6)<input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+  <label>Phone<input name="phone" maxlength="20"></label>
+  <label>Address<input name="address" maxlength="255"></label>
+  <button>Sign up</button>
+</form><script>
+  // Keep what the user typed (except the password) when the server shows an error
+  document.addEventListener('DOMContentLoaded', function () {
+    var f = document.querySelector('form.box');
+    var KEY = 'saved_' + location.pathname;
+    f.addEventListener('submit', function () {
+      var d = {};
+      f.querySelectorAll('input').forEach(function (i) {
+        if (i.name && i.type !== 'password') d[i.name] = i.value;
+      });
+      sessionStorage.setItem(KEY, JSON.stringify(d));
+    });
+    if (document.querySelector('#toasts .toast.err')) {
+      var d = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+      Object.keys(d).forEach(function (k) {
+        var i = f.querySelector('[name="' + k + '"]');
+        if (i) i.value = d[k];
+      });
+    }
+    sessionStorage.removeItem(KEY);
+  });
+</script>
+{% endblock %}

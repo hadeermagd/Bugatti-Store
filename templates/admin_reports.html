@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block content %}
+<h1>Reports</h1>
+<h2>Sales per day</h2>{{ table(daily, ['sale_date','orders_count','revenue']) }}
+<h2>Top customers</h2>{{ table(customers, ['full_name','orders_count','total_spent']) }}
+<h2>Best sellers</h2>{{ table(sellers, ['name','units_sold','revenue']) }}
+<h2>Pending supplier orders</h2>{{ table(pending, ['so_id','supplier','order_date','total_cost']) }}
+<h2>Promo code usage</h2>{{ table(promo, ['code','discount_percent','times_used','max_uses','total_discount_given']) }}
+{% endblock %}

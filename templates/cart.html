@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<table>
+<tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+{% for i in items %}<tr>
+  <td>{{ i.name }}</td><td>$ {{ i.price|money }}</td>
+  <td><form method="post" action="{{ url_for('cart_update') }}" class="inline">
+    <input type="hidden" name="product_id" value="{{ i.product_id }}">
+    <input type="number" name="quantity" value="{{ i.quantity }}" min="1" max="{{ i.stock_quantity }}"><button>Update</button></form></td>
+  <td>$ {{ i.line|money }}</td>
+  <td><form method="post" action="{{ url_for('cart_remove') }}"><input type="hidden" name="product_id" value="{{ i.product_id }}"><button class="danger">Remove</button></form></td>
+</tr>{% endfor %}
+<tr><th colspan="3">Total (before promo code)</th><th colspan="2">$ {{ total|money }}</th></tr>
+</table>
+<form method="post" action="{{ url_for('checkout') }}" class="box">
+  <h3>Checkout</h3>
+  <label>Promo code (optional)<input name="promo" placeholder="e.g. WELCOME10"></label>
+  <label>Payment method<select name="payment">{% for p in payments %}<option value="{{ p }}">{{ p|replace('_',' ')|title }}</option>{% endfor %}</select></label>
+  <button>Pay now</button>
+</form>
+{% else %}<p>Your cart is empty. <a href="{{ url_for('shop') }}">Browse the collection</a>.</p>{% endif %}
+{% endblock %}

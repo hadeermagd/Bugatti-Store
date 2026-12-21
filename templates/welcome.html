@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugatti Store</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body class="welcome">
+<div class="hero">
+  <p class="small">THE ART OF AUTOMOBILE</p>
+  <h1>BUGATTI</h1>
+  <p class="small">Hypercars · Genuine parts · Accessories</p>
+  <button id="enter" class="big">ENTER</button>
+</div>
+<script src="{{ url_for('static', filename='welcome.js') }}"></script>
+<script>
+  document.getElementById('enter').addEventListener('click', function () {
+    startEngine("{{ url_for('static', filename='sound/engine.mp3') }}", "{{ url_for('shop') }}");
+  });
+</script>
+</body></html>

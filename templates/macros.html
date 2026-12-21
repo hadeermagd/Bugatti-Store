@@ -1,0 +1,5 @@
+{% macro table(rows, cols) %}
+<table><tr>{% for c in cols %}<th>{{ c|replace('_',' ')|title }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in cols %}<td>{{ r[c] }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ cols|length }}">No data yet</td></tr>{% endfor %}</table>
+{% endmacro %}
